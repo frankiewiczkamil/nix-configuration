@@ -31,6 +31,14 @@ in
 
 
   programs = home-programs // {
+    ghostty = {
+      enable = true;
+      package = pkgs.ghostty-bin;
+      settings = {
+        macos-option-as-alt = "left";
+        theme = "light:Monokai Pro Light,dark:Monokai Pro";
+      };
+    };
     gpg.enable = true;
     zed-editor = zed-config;
   };
