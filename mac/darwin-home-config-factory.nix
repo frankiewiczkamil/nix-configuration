@@ -29,7 +29,6 @@ in
     };
   };
 
-
   programs = home-programs // {
     ghostty = {
       enable = true;
@@ -37,6 +36,16 @@ in
       settings = {
         macos-option-as-alt = "left";
         theme = "light:Monokai Pro Light,dark:Monokai Pro";
+        confirm-close-surface = false;
+        copy-on-select = "clipboard";
+        clipboard-read = "allow";
+        quick-terminal-position = "top";
+        quick-terminal-autohide = true;
+        scrollback-limit-bytes = "unlimited";
+        scrollback-compression = true;
+        keybind = [
+          "global:cmd+grave_accent=toggle_quick_terminal"
+        ];
       };
     };
     gpg.enable = true;
