@@ -79,6 +79,7 @@
         nix-darwin.lib.darwinSystem {
           inherit system;
           modules = [
+            { nixpkgs.pkgs = pkgs; }
             darwin-module
             home-manager.darwinModules.home-manager
             home-manager-module
