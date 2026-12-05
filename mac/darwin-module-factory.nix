@@ -1,5 +1,6 @@
 {
   hostname,
+  primaryUser,
   profile-packages-factory ? { pkgs, pkgs-unstable }: [ ],
 }:
 {
@@ -20,6 +21,10 @@
   programs.zsh.enable = true;
   security.pam.services.sudo_local.touchIdAuth = true;
   system = {
+    primaryUser = primaryUser;
     stateVersion = 5;
+    activationScripts.postActivation.text = ''
+      sudo -u ${config.system.primaryUser} /usr/bin/defaults -currentHost write -g AppleFontSmoothing -int 0
+    '';
   };
 }
