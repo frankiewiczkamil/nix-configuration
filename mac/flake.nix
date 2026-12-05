@@ -90,82 +90,112 @@
     in
     {
       darwinConfigurations = {
-        spaceship = config-factory rec {
-          system = "aarch64-darwin";
-          darwin-module = darwin-module-factory {
-            hostname = "spaceship";
-            profile-packages-factory = { pkgs, pkgs-unstable, ... }: [
-              pkgs.gh
-              pkgs.atproto-goat
-              pkgs-unstable.docker-sbx
-            ];
+        spaceship =
+          let
+            user = "kamil";
+          in
+          config-factory rec {
+            system = "aarch64-darwin";
+            darwin-module = darwin-module-factory {
+              hostname = "spaceship";
+              primaryUser = user;
+              profile-packages-factory = { pkgs, pkgs-unstable, ... }: [
+                pkgs.gh
+                pkgs.atproto-goat
+                pkgs-unstable.docker-sbx
+              ];
+            };
+            home-manager-module = home-manager-module-factory {
+              user-name = user;
+              home-config = create-home-config-with-git-sops "kpf.yaml";
+            };
           };
-          home-manager-module = home-manager-module-factory {
-            user-name = "kamil";
-            home-config = create-home-config-with-git-sops "kpf.yaml";
+        chariot =
+          let
+            user = "kamil";
+          in
+          config-factory rec {
+            system = "x86_64-darwin";
+            darwin-module = darwin-module-factory {
+              hostname = "chariot";
+              primaryUser = user;
+            };
+            home-manager-module = home-manager-module-factory {
+              user-name = user;
+              home-config = home-config;
+            };
           };
-        };
-        chariot = config-factory rec {
-          system = "x86_64-darwin";
-          darwin-module = darwin-module-factory {
-            hostname = "chariot";
+        linux-builder =
+          let
+            user = "kamil";
+          in
+          config-factory rec {
+            system = "aarch64-darwin";
+            darwin-module = with-linux-builder (darwin-module-factory {
+              hostname = "linux-builder";
+              primaryUser = user;
+            });
+            home-manager-module = home-manager-module-factory {
+              user-name = user;
+              home-config = create-home-config-with-git-sops "kpf.yaml";
+            };
           };
-          home-manager-module = home-manager-module-factory {
-            user-name = "kamil";
-            home-config = home-config;
+        c7s =
+          let
+            user = "kamilfrankiewicz";
+          in
+          config-factory rec {
+            system = "aarch64-darwin";
+            darwin-module = darwin-module-factory {
+              hostname = "c7s";
+              primaryUser = user;
+              profile-packages-factory = { pkgs, pkgs-unstable, ... }: [
+                pkgs.gh
+                pkgs-unstable.docker-sbx
+              ];
+            };
+            home-manager-module = home-manager-module-factory {
+              user-name = user;
+              home-config = create-home-config-with-git-sops "c7s.yaml";
+            };
           };
-        };
-        linux-builder = config-factory rec {
-          system = "aarch64-darwin";
-          darwin-module = with-linux-builder (darwin-module-factory {
-            hostname = "linux-builder";
-          });
-          home-manager-module = home-manager-module-factory {
-            user-name = "kamil";
-            home-config = create-home-config-with-git-sops "kpf.yaml";
+        p7t-vm =
+          let
+            user = "kamil.frankiewicz";
+          in
+          config-factory rec {
+            system = "aarch64-darwin";
+            darwin-module = darwin-module-factory {
+              hostname = "p7t-vm";
+              primaryUser = user;
+            };
+            home-manager-module = home-manager-module-factory {
+              user-name = user;
+              home-config = home-config;
+            };
           };
-        };
-        c7s = config-factory rec {
-          system = "aarch64-darwin";
-          darwin-module = darwin-module-factory {
-            hostname = "c7s";
-            profile-packages-factory = { pkgs, pkgs-unstable, ... }: [
-              pkgs.gh
-              pkgs-unstable.docker-sbx
-            ];
-          };
-          home-manager-module = home-manager-module-factory {
-            user-name = "kamilfrankiewicz";
-            home-config = create-home-config-with-git-sops "c7s.yaml";
-          };
-        };
-        p7t-vm = config-factory rec {
-          system = "aarch64-darwin";
-          darwin-module = darwin-module-factory {
-            hostname = "p7t-vm";
-          };
-          home-manager-module = home-manager-module-factory {
-            user-name = "kamil.frankiewicz";
-            home-config = home-config;
-          };
-        };
-        example = config-factory rec {
-          system = "aarch64-darwin";
-          darwin-module = darwin-module-factory {
-            hostname = "spaceship";
-          };
-          home-manager-module = home-manager-module-factory {
-            user-name = "kamil";
-            home-config = create-home-config-with-git-plain {
-              settings = {
-                user = {
-                  name = "John Doe";
-                  email = "John [at] Doe [dot] xyz";
+        example =
+          let
+            user = "kamil";
+          in
+          config-factory rec {
+            system = "aarch64-darwin";
+            darwin-module = darwin-module-factory {
+              hostname = "spaceship";
+              primaryUser = user;
+            };
+            home-manager-module = home-manager-module-factory {
+              user-name = user;
+              home-config = create-home-config-with-git-plain {
+                settings = {
+                  user = {
+                    name = "John Doe";
+                    email = "John [at] Doe [dot] xyz";
+                  };
                 };
               };
             };
           };
-        };
       };
     };
 }
