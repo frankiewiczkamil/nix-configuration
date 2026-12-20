@@ -83,7 +83,6 @@
             darwin-module
             home-manager.darwinModules.home-manager
             home-manager-module
-            sops-nix.darwinModules.sops
           ];
           specialArgs = { inherit pkgs-unstable; };
         };
