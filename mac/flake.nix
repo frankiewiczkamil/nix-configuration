@@ -1,4 +1,11 @@
 {
+  nixConfig = {
+    extra-substituters = [ "https://vicinae.cachix.org" ];
+    extra-trusted-public-keys = [
+      "vicinae.cachix.org-1:1kDrfienkGHPYbkpNj1mWTr7Fm1+zcenzgTizIcI3oc="
+    ];
+  };
+
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -22,6 +29,9 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    vicinae = {
+      url = "github:vicinaehq/vicinae";
+    };
     protected = {
       url = "path:../protected";
       flake = false;
@@ -38,6 +48,7 @@
       nix-index-database,
       sops-nix,
       protected,
+      vicinae,
       ...
     }:
     let
@@ -48,6 +59,7 @@
         inherit sops-nix;
         nixvim = nixvim.homeModules.nixvim;
         nix-index = nix-index-database.homeModules.default;
+        vicinae = vicinae.homeManagerModules.default;
       };
       home-config-factory = import ./darwin-home-config-factory.nix;
       with-linux-builder = import ./linux-builder.nix;
@@ -84,7 +96,7 @@
             home-manager.darwinModules.home-manager
             home-manager-module
           ];
-          specialArgs = { inherit pkgs-unstable; };
+          specialArgs = { inherit pkgs-unstable vicinae; };
         };
     in
     {
@@ -98,15 +110,22 @@
             darwin-module = darwin-module-factory {
               hostname = "spaceship";
               primaryUser = user;
-              profile-packages-factory = { pkgs, pkgs-unstable, ... }: [
-                pkgs.gh
-                pkgs.atproto-goat
-                pkgs-unstable.docker-sbx
-              ];
+              profile-packages-factory =
+                {
+                  pkgs,
+                  pkgs-unstable,
+                  ...
+                }:
+                [
+                  pkgs.gh
+                  pkgs.atproto-goat
+                  pkgs-unstable.docker-sbx
+                ];
             };
             home-manager-module = home-manager-module-factory {
               user-name = user;
               home-config = create-home-config-with-git-sops "kpf.yaml";
+              extra-imports = [ ./vicinae-home.nix ];
             };
           };
         chariot =
