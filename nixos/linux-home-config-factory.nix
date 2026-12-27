@@ -8,6 +8,7 @@ let
   home-programs = import ../common/home/home-programs.nix {
     inherit pkgs pkgs-unstable;
   };
+  zed-config = import ../common/home/programs/zed.nix pkgs-unstable;
 in
 {
   home = {
@@ -29,5 +30,6 @@ in
 
   programs = home-programs // {
     gpg.enable = true;
+    zed-editor = zed-config;
   };
 }
