@@ -1,13 +1,13 @@
 {
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-25.11";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     home-manager = {
-      url = "github:nix-community/home-manager/release-25.11";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixvim = {
-      url = "github:nix-community/nixvim/nixos-25.11";
+      url = "github:nix-community/nixvim/nixos-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-index-database = {
@@ -38,7 +38,7 @@
     }:
     let
       merge = nixpkgs.lib.recursiveUpdate;
-      nix-version = "25.11"; # can't use this variable with `rec` keyword inside inputs object, for other args, unfortunately
+      nix-version = "26.11"; # can't use this variable with `rec` keyword inside inputs object, for other args, unfortunately
       home-manager-module-factory = (import ./linux-home-manager-module-factory.nix) {
         nixvim = nixvim.homeModules.nixvim;
         nix-index = nix-index-database.homeModules.default;
