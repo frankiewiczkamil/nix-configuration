@@ -15,12 +15,15 @@
   boot.kernelParams = [
     "video=Virtual-1:5120x2880@60"
   ];
+  boot.initrd.kernelModules = [ "virtio_gpu" ];
   console.keyMap = "pl2";
 
   environment.systemPackages = with pkgs; [
     htop
     spice
     spice-vdagent
+    mesa-demos
+    vulkan-tools
   ];
 
   home-manager.extraSpecialArgs = { inherit pkgs-unstable; };
@@ -30,6 +33,11 @@
     networkmanager.enable = true;
   };
   nixpkgs.config.allowUnfree = true;
+
+  hardware = {
+    graphics.enable = true;
+    enableRedistributableFirmware = true;
+  };
 
   i18n = {
     defaultLocale = "pl_PL.UTF-8";
@@ -68,12 +76,14 @@
 
       displayManager.gdm.enable = true;
       desktopManager.gnome.enable = true;
+      videoDrivers = [ "modesetting" ];
 
       xkb = {
         layout = "pl";
         variant = "";
       };
     };
+    qemuGuest.enable = true;
     spice-vdagentd.enable = true;
     kanata = {
       enable = true;
